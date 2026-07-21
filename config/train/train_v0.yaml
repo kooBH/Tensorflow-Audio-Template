@@ -1,0 +1,41 @@
+train:
+  epoch: 500
+  batch_size: 1
+  num_workers: 1
+optimizer:
+  type: 'AdamW'   # any class name in keras.optimizers
+  lr: 0.001
+  params :
+    # passed straight to the keras optimizer constructor
+    beta_1: 0.9
+    beta_2: 0.999
+    epsilon: 1.0e-8
+    weight_decay: 0.01
+loss:
+  list : ["MultiscaleSpectrogramLoss","MultiscaleCosSDRLoss"]
+  weight : [1.0, 0.1]
+  wSDRLoss :
+    alpha : 0.9
+  MultiscaleCosSDRLoss :
+    chunk_sizes : [4096, 2048, 1024, 512]
+  MultiscaleSpectrogramLoss :
+    chunk_sizes : [1024, 512, 256]
+    overlap : 0.5
+    norm_window : True
+    type_weight: 0
+    weight_mag : 1.0
+    weight_cplx : 0.0
+    alpha_mag : 0.5
+scheduler: # Plateau, oneCycle, CosineAnnealingLR
+  type: 'Plateau'
+  use_warmup : True
+  oneCycle:
+    max_lr: 0.0001
+  Plateau:
+    mode: 'min'
+    patience: 2
+    factor: 0.5
+    min_lr: 0.000005
+  CosineAnnealingLR :
+    T_max : 100  # Maximum number of iterations.
+    eta_min : 0.000001

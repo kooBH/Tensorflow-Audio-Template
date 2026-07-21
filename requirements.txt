@@ -1,0 +1,11 @@
+tensorflow
+tensorboard
+pyyaml
+librosa
+numpy
+soundfile
+hydra-core
+pesq
+pystoi
+onnxruntime
+tqdm
